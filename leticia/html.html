@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Leticia ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #c0314f;
+    --rose-light: #f7d6dd;
+    --rose-deep: #8b1a30;
+    --pink-soft: #fdf0f3;
+    --gold: #c9965a;
+    --dark: #2a1218;
+    --text: #3d1a22;
+    --text-muted: #7a4a55;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--pink-soft);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #2a1218 0%, #5c1a2e 60%, #8b1a30 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ctext y='30' font-size='18' fill='rgba(255,255,255,0.04)'%3E❤%3C/text%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: #f7b8c8;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    max-width: 400px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-hearts {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 1.4rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.8} }
+
+  /* SECTIONS */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 1.5rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--dark);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--rose);
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  /* PHOTOS GRID */
+  .photos-section { background: #fff; }
+
+  .photos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .photo-slot {
+    aspect-ratio: 4/5;
+    background: var(--rose-light);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    position: relative;
+    border: 2px dashed #e8a0b0;
+    transition: transform 0.2s;
+  }
+
+  .photo-slot:hover { transform: scale(1.02); }
+
+  .photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+  }
+
+  .photo-placeholder {
+    font-size: 2.5rem;
+  }
+
+  .photo-placeholder-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* MENSAGEM */
+  .message-section { background: var(--pink-soft); }
+
+  .message-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    border-left: 4px solid var(--rose);
+    position: relative;
+  }
+
+  .message-card::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--rose-light);
+    position: absolute;
+    top: -1.5rem;
+    left: 1.5rem;
+    line-height: 1;
+  }
+
+  .message-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+  }
+
+  .message-sign {
+    margin-top: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  /* TIMELINE */
+  .timeline-section { background: #2a1218; }
+
+  .timeline-section .section-title { color: #fff; }
+  .timeline-section .section-label { color: var(--gold); }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rose), var(--gold));
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 3rem;
+  }
+
+  .timeline-item::before {
+    content: '❤';
+    position: absolute;
+    left: -2.6rem;
+    top: 2px;
+    font-size: 0.9rem;
+    color: var(--rose);
+    background: #2a1218;
+    padding: 2px 0;
+  }
+
+  .timeline-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-event {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: #fff;
+    margin-bottom: 0.4rem;
+  }
+
+  .timeline-desc {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1a0b10;
+    text-align: center;
+    padding: 3rem 1.5rem;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  footer strong { color: #f7b8c8; font-weight: 400; }
+
+  @media (max-width: 500px) {
+    .photos-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .message-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">12 de junho · Dia dos Namorados</p>
+  <h1>Para<br><em>Leticia</em></h1>
+  <p class="hero-subtitle">Com todo o meu amor, carinho e gratidão por ter você na minha vida.</p>
+  <div class="hero-hearts">❤️ 🌹 ❤️</div>
+  <span class="scroll-hint">↓ role para baixo</span>
+</section>
+
+<!-- FOTOS -->
+<section class="photos-section">
+  <div class="section">
+    <p class="section-label">Nossa história em fotos</p>
+    <h2 class="section-title">Momentos que guardo no coração</h2>
+    <div class="divider"></div>
+
+    <div class="photos-grid">
+      <div class="photo-slot" id="slot1">
+        <span class="photo-placeholder">📷</span>
+        <span class="photo-placeholder-text"><img src="foto 1.jpeg" alt=""></span>
+      </div>
+      <div class="photo-slot" id="slot2">
+        <span class="photo-placeholder">📷</span>
+        <span class="photo-placeholder-text"><img src="foto 2.jpeg" alt=""></span>
+      </div>
+      <div class="photo-slot" id="slot3">
+        <span class="photo-placeholder">📷</span>
+        <span class="photo-placeholder-text"><img src="foto 3.jpeg" alt=""></span>
+      </div>
+      <div class="photo-slot" id="slot4">
+        <span class="photo-placeholder">📷</span>
+        <span class="photo-placeholder-text"><img src="foto 4.jpeg" alt=""></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINHA DO TEMPO -->
+<section class="timeline-section">
+  <div class="section">
+    <p class="section-label">Nossa linha do tempo</p>
+    <h2 class="section-title">Cada momento importa</h2>
+    <div class="divider" style="background: var(--gold);"></div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <p class="timeline-date">30 de agosto de 2025</p>
+        <p class="timeline-event">O nosso primeiro Date</p>
+        <p class="timeline-desc"><img src="foto 5.jpeg" alt=""></p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-date">14 de setembro de 2025</p>
+        <p class="timeline-event">Nosso Segundo Date, e o dia que eu te disse a primeira vez que TE AMAVA</p>
+        <p class="timeline-desc"><img src="foto 6.jpeg" alt=""></p>
+      </div>
+      <div class="timeline-item">
+        <p class="timeline-date">11 de outubro de 2025</p>
+        <p class="timeline-event">Nosso terceiro Date, esse date foi muitoo bommmm mesmo</p>
+        <p class="timeline-desc"><img src="foto 7.jpeg" alt=""></p>
+      </div>
+      <div class="timeline-item" style="padding-bottom: 0;">
+        <p class="timeline-date">1 de Janeiro de 2026</p>
+        <p class="timeline-event">O melhor dia do mundoooooooo, DIA PRIMEIRO DE JANEIRO O DIA QUE EU PEDI O AMOR DA MINHA VIDA EM NAMORO</p>
+        <p class="timeline-desc"><img src="foto 10.jpeg" alt=""></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENSAGEM -->
+<section class="message-section">
+  <div class="section">
+    <p class="section-label">Uma mensagem de amor</p>
+    <h2 class="section-title">Do fundo do meu coração</h2>
+    <div class="divider"></div>
+
+    <div class="message-card">
+      <p class="message-text">
+        Leticia, você chegou na minha vida e mudou tudo. Cada dia ao seu lado é um presente que não consigo descrever em palavras. Você me faz querer ser uma pessoa melhor, me faz sorrir nos momentos mais simples e me faz sentir em casa só de estar perto de você.<br><br>
+        Hoje e sempre, quero que saiba que você é especial para mim de um jeito que ninguém mais é. Obrigado por ser quem você é, por cada abraço, cada risada e cada momento que construímos juntos.<br><br>
+        Te amo muito, Leticia. ❤️
+      </p>
+      <p class="message-sign">— Sempre seu</p>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer>
+  <p>Feito com muito amor para <strong>Leticia</strong> 🌹</p>
+  <p style="margin-top: 0.5rem;">12 de junho · Dia dos Namorados</p>
+</footer>
+
+</body>
+</html>
